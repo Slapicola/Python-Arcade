@@ -21,10 +21,15 @@ BOARD_HEIGHT = (HEIGHT + MARGINS) * ROW_COUNT + MARGINS
 WINDOW_WIDTH = 800
 WINDOW_HEIGHT = 600
 
+# O = 1
+# X = 2
+
 class GameView(arcade.View):
 
     def __init__(self):
         super().__init__()
+        # create a current player variable
+        self.current_player = 1
 
         # Create a two-dimensional array
         # looks like this:
@@ -61,8 +66,32 @@ class GameView(arcade.View):
         elif (x >= 476 and x <= 622 and y >= 39 and y <= 189):
             print("Clicked at: Bottom Right")
 
-        print(f"Clicked at: x = {x}, y = {y}")
+
+        #Change the x/y coordinates to grid coordinates
+        # calculate for offset
+        board_x = x - 165
+        board_y = y - 25
+        board_column = int(board_x // (WIDTH + MARGINS))
+        board_row = int(board_y // (HEIGHT + MARGINS))
             
+        print(f"Clicked at: x = {x}, y = {y}. Grid Coordinates: ({board_column}, {board_row})")
+
+        # Make sure we are on the board
+        if board_row < ROW_COUNT and board_column < COLUMN_COUNT:
+            # Update board variable
+            if self.grid[board_row][board_column] == 0:
+                self.grid[board_row][board_column] = self.current_player
+            else:
+                self.grid[board_row][board_column] = 0
+
+        # code that switches player's turns
+        if self.current_player == 1:
+            self.current_player = 2
+        else:
+            self.current_player = 1
+
+        print(self.grid)
+        print(f"Current Player: {self.current_player}")
         
 
     def on_draw(self):
@@ -75,14 +104,18 @@ class GameView(arcade.View):
         # Draw the grid
         for row in range(ROW_COUNT):
             for column in range(COLUMN_COUNT):
+
+
                 x = (MARGINS + WIDTH) * column + MARGINS + WIDTH // 2
                 y = (MARGINS + HEIGHT) * row + MARGINS + HEIGHT // 2
 
                 # Draw the box
                 arcade.draw_rect_filled(arcade.rect.XYWH(x + 165, y + 25, WIDTH, HEIGHT), arcade.color.WHITE)
 
-        # # 5. Draw an outlined circle (practice for Xs and Os)
-        # arcade.draw_circle_outline(400, 300, 50, arcade.color.GREEN)
+                # figure out what symbol to draw
+                if self.grid[row][column] == 1:
+                    arcade.draw_circle_outline(x + 165, y + 25, 50, arcade.color.GREEN)
+        
 
 
 
