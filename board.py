@@ -29,7 +29,7 @@ class GameView(arcade.View):
     def __init__(self):
         super().__init__()
         # create a current player variable
-        self.current_player = 1
+        self.current_player = 1 # O always starts
 
         # Create a two-dimensional array
         # looks like this:
@@ -78,17 +78,17 @@ class GameView(arcade.View):
 
         # Make sure we are on the board
         if board_row < ROW_COUNT and board_column < COLUMN_COUNT:
-            # Update board variable
+            # Update board variable in memory
             if self.grid[board_row][board_column] == 0:
                 self.grid[board_row][board_column] = self.current_player
-            else:
-                self.grid[board_row][board_column] = 0
 
-        # code that switches player's turns
-        if self.current_player == 1:
-            self.current_player = 2
-        else:
-            self.current_player = 1
+                # code that switches player's turns
+                if self.current_player == 1:
+                    self.current_player = 2
+                else:
+                     self.current_player = 1
+
+        
 
         print(self.grid)
         print(f"Current Player: {self.current_player}")
@@ -109,12 +109,18 @@ class GameView(arcade.View):
                 x = (MARGINS + WIDTH) * column + MARGINS + WIDTH // 2
                 y = (MARGINS + HEIGHT) * row + MARGINS + HEIGHT // 2
 
-                # Draw the box
+                # Draw the boxes
                 arcade.draw_rect_filled(arcade.rect.XYWH(x + 165, y + 25, WIDTH, HEIGHT), arcade.color.WHITE)
 
                 # figure out what symbol to draw
+                # if the grid has a 1 (O) in memory then draw an O
+                #if the grid has a 2 (X) in memory, then draw an X
                 if self.grid[row][column] == 1:
-                    arcade.draw_circle_outline(x + 165, y + 25, 50, arcade.color.GREEN)
+                    arcade.draw_circle_outline(x + 165, y + 25, 50, arcade.color.GREEN, 6)
+                if self.grid[row][column] == 2:
+                    arcade.draw_line((x + 165) - 50, (y + 25) + 50, (x + 165) + 50, (y + 25) - 50, arcade.color.RED, 6)
+                    arcade.draw_line((x + 165) + 50, (y + 25) + 50, (x + 165) - 50, (y + 25) - 50, arcade.color.RED, 6)
+
         
 
 
