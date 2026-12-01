@@ -82,6 +82,41 @@ class GameView(arcade.View):
             if self.grid[board_row][board_column] == 0:
                 self.grid[board_row][board_column] = self.current_player
 
+                # win detection (Checks if all three squares in a row or column have the same value in memory and if the squares are not empty)
+                # for Right Column
+                if self.grid[0][2] == self.grid[1][2] and self.grid[1][2] == self.grid[2][2] and self.grid[0][2] != 0:
+                    print(self.grid)
+                    print(f"{self.current_player} wins!")
+                #For Middle Column
+                if self.grid[0][1] == self.grid[1][1] and self.grid[1][1] == self.grid[2][1] and self.grid[0][1] != 0:
+                                    print(self.grid)
+                                    print(f"{self.current_player} wins!")
+                #For Left Column
+                if self.grid[0][0] == self.grid[1][0] and self.grid[1][0] == self.grid[2][0] and self.grid[0][0] != 0:
+                                    print(self.grid)
+                                    print(f"{self.current_player} wins!")
+                #For Top Row
+                if self.grid[0][0] == self.grid[0][1] and self.grid[0][1] == self.grid[0][2] and self.grid[0][0] != 0:
+                                                    print(self.grid)
+                                                    print(f"{self.current_player} wins!")
+                #For Middle Row
+                if self.grid[1][0] == self.grid[1][1] and self.grid[1][1] == self.grid[1][2] and self.grid[1][0] != 0:
+                                                    print(self.grid)
+                                                    print(f"{self.current_player} wins!")
+                #For Bottom Row
+                if self.grid[2][0] == self.grid[2][1] and self.grid[2][1] == self.grid[2][2] and self.grid[2][0] != 0:
+                                                    print(self.grid)
+                                                    print(f"{self.current_player} wins!")
+                #For Top Left to Bottom Right Diagonal
+                if self.grid[0][0] == self.grid[1][1] and self.grid[1][1] == self.grid[2][2] and self.grid[0][0] != 0:
+                                                                    print(self.grid)
+                                                                    print(f"{self.current_player} wins!")
+                #For Bottom Left to Top Right Diagonal
+                if self.grid[2][0] == self.grid[1][1] and self.grid[1][1] == self.grid[0][2] and self.grid[2][0] != 0:
+                                                                    print(self.grid)
+                                                                    print(f"{self.current_player} wins!")
+
+
                 # code that switches player's turns
                 if self.current_player == 1:
                     self.current_player = 2
