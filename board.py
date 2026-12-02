@@ -82,76 +82,96 @@ class GameView(arcade.View):
 
         # Make sure we are on the board
         if board_row < ROW_COUNT and board_column < COLUMN_COUNT:
-            # Update board variable in memory
-            if self.grid[board_row][board_column] == 0:
-                self.grid[board_row][board_column] = self.current_player
+            print("Before Check")
+            #prevent further moves after Game Over
+            if not self.game_over:
+                print("Inside game over check")
+                # Update board variable in memory
+                if self.grid[board_row][board_column] == 0:
+                    self.grid[board_row][board_column] = self.current_player
 
-                # win detection (Checks if all three squares in a row or column have the same value in memory and if the squares are not empty)
-                # for Right Column
-                if self.grid[0][2] == self.grid[1][2] and self.grid[1][2] == self.grid[2][2] and self.grid[0][2] != 0:
-                    print(self.grid)
-                    print(f"{self.current_player} wins!")
-                    self.game_over = True
-                    self.winner = self.current_player
-                #For Middle Column
-                if self.grid[0][1] == self.grid[1][1] and self.grid[1][1] == self.grid[2][1] and self.grid[0][1] != 0:
+                    # win detection (Checks if all three squares in a row or column have the same value in memory and if the squares are not empty)
+                    # for Right Column
+                    if self.grid[0][2] == self.grid[1][2] and self.grid[1][2] == self.grid[2][2] and self.grid[0][2] != 0:
+                        print(self.grid)
+                        print(f"{self.current_player} wins!")
+                        self.game_over = True
+                        self.winner = self.current_player
+                    #For Middle Column
+                    if self.grid[0][1] == self.grid[1][1] and self.grid[1][1] == self.grid[2][1] and self.grid[0][1] != 0:
                                     print(self.grid)
                                     print(f"{self.current_player} wins!")
                                     self.game_over = True
                                     self.winner = self.current_player
-                #For Left Column
-                if self.grid[0][0] == self.grid[1][0] and self.grid[1][0] == self.grid[2][0] and self.grid[0][0] != 0:
+                    #For Left Column
+                    if self.grid[0][0] == self.grid[1][0] and self.grid[1][0] == self.grid[2][0] and self.grid[0][0] != 0:
                                     print(self.grid)
                                     print(f"{self.current_player} wins!")
                                     self.game_over = True
                                     self.winner = self.current_player
-                #For Top Row
-                if self.grid[0][0] == self.grid[0][1] and self.grid[0][1] == self.grid[0][2] and self.grid[0][0] != 0:
+                    #For Top Row
+                    if self.grid[0][0] == self.grid[0][1] and self.grid[0][1] == self.grid[0][2] and self.grid[0][0] != 0:
                                                     print(self.grid)
                                                     print(f"{self.current_player} wins!")
                                                     self.game_over = True
                                                     self.winner = self.current_player
-                #For Middle Row
-                if self.grid[1][0] == self.grid[1][1] and self.grid[1][1] == self.grid[1][2] and self.grid[1][0] != 0:
+                    #For Middle Row
+                    if self.grid[1][0] == self.grid[1][1] and self.grid[1][1] == self.grid[1][2] and self.grid[1][0] != 0:
                                                     print(self.grid)
                                                     print(f"{self.current_player} wins!")
                                                     self.game_over = True
                                                     self.winner = self.current_player
-                #For Bottom Row
-                if self.grid[2][0] == self.grid[2][1] and self.grid[2][1] == self.grid[2][2] and self.grid[2][0] != 0:
+                    #For Bottom Row
+                    if self.grid[2][0] == self.grid[2][1] and self.grid[2][1] == self.grid[2][2] and self.grid[2][0] != 0:
                                                     print(self.grid)
                                                     print(f"{self.current_player} wins!")
                                                     self.game_over = True
                                                     self.winner = self.current_player
-                #For Top Left to Bottom Right Diagonal
-                if self.grid[0][0] == self.grid[1][1] and self.grid[1][1] == self.grid[2][2] and self.grid[0][0] != 0:
+                    #For Top Left to Bottom Right Diagonal
+                    if self.grid[0][0] == self.grid[1][1] and self.grid[1][1] == self.grid[2][2] and self.grid[0][0] != 0:
                                                                     print(self.grid)
                                                                     print(f"{self.current_player} wins!")
                                                                     self.game_over = True
                                                                     self.winner = self.current_player
-                #For Bottom Left to Top Right Diagonal
-                if self.grid[2][0] == self.grid[1][1] and self.grid[1][1] == self.grid[0][2] and self.grid[2][0] != 0:
+                    #For Bottom Left to Top Right Diagonal
+                    if self.grid[2][0] == self.grid[1][1] and self.grid[1][1] == self.grid[0][2] and self.grid[2][0] != 0:
                                                                     print(self.grid)
                                                                     print(f"{self.current_player} wins!")
                                                                     self.game_over = True
                                                                     self.winner = self.current_player
 
 
-                # code that switches player's turns
-                if self.current_player == 1:
-                    self.current_player = 2
-                else:
-                     self.current_player = 1
+                    # code that switches player's turns
+                    if self.current_player == 1:
+                        self.current_player = 2
+                    else:
+                        self.current_player = 1
 
         
 
         print(self.grid)
         print(f"Current Player: {self.current_player}")
+
+    #Restart the game when 'R' is pressed (Clear the grid, set current player back to 'O', set game over to false, and have no winner)
+    def on_key_press(self, symbol, modifiers):
+            if symbol == arcade.key.R:
+                    print("'R' Key is pressed")
+                    print(self.grid)
+                    # Redraw the fresh grid in memory
+                    self.grid = []
+                    for row in range(ROW_COUNT):
+                        self.grid.append([])
+                        for column in range(COLUMN_COUNT):
+                            self.grid[row].append(0)
+                    self.current_player = 1
+                    self.game_over = False
+                    self.winner = None
+
         
 
     def on_draw(self):
 
-        #Variables for Game Over message
+        #Variables for Game Over message box
         message_x = WINDOW_WIDTH / 2
         message_y = WINDOW_HEIGHT / 2
         message_width = 300
@@ -187,6 +207,7 @@ class GameView(arcade.View):
         if self.game_over:
                 arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.GRAY)
                 arcade.draw_text(f"Player {self.winner} Won!", message_x - 130, message_y, arcade.color.BLACK, 35)
+                arcade.draw_text(f"Press 'R' to restart", message_x - 120, message_y - 50, arcade.color.BLACK, 20)
 
                 # arcade.draw_circle_filled(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, 5, arcade.color.RED)
                 
