@@ -173,7 +173,7 @@ class GameView(arcade.View):
                     else:
                         self.current_player = 1
 
-            #Tie Detection
+            #Tie Detection ( Loops thorough all squares on the board checking if any have a zero in memory, if a square has a zero then the board is not full)
             self.board_full = True  #assume board is full initially
             print(self.board_full)          
             for row in range(ROW_COUNT):
@@ -247,7 +247,7 @@ class GameView(arcade.View):
 
                 # arcade.draw_circle_filled(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, 5, arcade.color.RED)
 
-        #Draw a message box for when there is a tie ( checks if winner = None and if the board has no zeros in memory.)
+        #Draw a message box for when there is a tie ( checks if winner = None and if the board is full.)
         if self.winner == None and self.board_full:
             arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.GRAY)
             arcade.draw_text(f"It's a Tie! :0", message_x - 130, message_y, arcade.color.BLACK, 35)
