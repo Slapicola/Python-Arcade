@@ -38,6 +38,9 @@ class GameView(arcade.View):
         #Load in-game sounds
         self.place_piece_sound = arcade.load_sound("sounds/click4.ogg")
         self.win_sound = arcade.load_sound("sounds/win.mp3")
+        
+        #Board is not full initially
+        self.board_full = False
 
         # Create a two-dimensional array
         # looks like this:
@@ -170,12 +173,21 @@ class GameView(arcade.View):
                     else:
                         self.current_player = 1
 
+            #Tie Detection
+            self.board_full = True  #assume board is full initially
+            print(self.board_full)          
+            for row in range(ROW_COUNT):
+                    for column in range(COLUMN_COUNT):
+                        if self.grid[row][column] == 0:
+                            self.board_full = False
+            print(self.board_full)
+
         
 
         print(self.grid)
         print(f"Current Player: {self.current_player}")
 
-    #Restart the game when 'R' is pressed (Clear the grid, set current player back to 'O', set game over to false, and have no winner)
+    #Restart the game when 'R' is pressed (Clear the grid, set current player back to 'O', set game over to false, have no winner, and the board is not full)
     def on_key_press(self, symbol, modifiers):
             if symbol == arcade.key.R:
                     print("'R' Key is pressed")
@@ -189,6 +201,7 @@ class GameView(arcade.View):
                     self.current_player = 1
                     self.game_over = False
                     self.winner = None
+                    self.board_full = False
 
         
 
@@ -233,6 +246,13 @@ class GameView(arcade.View):
                 arcade.draw_text(f"Press 'R' to restart", message_x - 120, message_y - 50, arcade.color.BLACK, 20)
 
                 # arcade.draw_circle_filled(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, 5, arcade.color.RED)
+
+        #Draw a message box for when there is a tie ( checks if winner = None and if the board has no zeros in memory.)
+        if self.winner == None and self.board_full:
+            arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.GRAY)
+            arcade.draw_text(f"It's a Tie! :0", message_x - 130, message_y, arcade.color.BLACK, 35)
+            arcade.draw_text(f"Press 'R' to restart", message_x - 120, message_y - 50, arcade.color.BLACK, 20)
+                
                 
 
         
