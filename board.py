@@ -38,7 +38,10 @@ class GameView(arcade.View):
         #Load in-game sounds
         self.place_piece_sound = arcade.load_sound("sounds/click4.ogg")
         self.win_sound = arcade.load_sound("sounds/win.mp3")
-        
+
+        #Load custom fonts
+        arcade.load_font("fonts/Qilka-Bold copy.otf")
+
         #Board is not full initially
         self.board_full = False
 
@@ -227,11 +230,12 @@ class GameView(arcade.View):
         else: 
                 winner_display = "X"
 
-        #Draw Turn Display
-        arcade.draw_text(f"Current Turn: {current_player_display}", 300, 550, arcade.color.WHITE, 30)
-
         # Draw title
-        arcade.draw_text("Tic-Tac-Toe", 300, 500, arcade.color.WHITE, 40)
+        arcade.draw_text("Tic-Tac-Toe", 290, 550, arcade.color.WHITE, 40, font_name="Qilka")
+
+        #Draw Turn Display
+        arcade.draw_text(f"Current Turn: {current_player_display}", 305, 500, arcade.color.WHITE, 25, font_name="Qilka")
+
 
         # Draw the grid
         for row in range(ROW_COUNT):
@@ -255,17 +259,19 @@ class GameView(arcade.View):
 
         #Draw a message box for when someone wins
         if self.game_over:
-                arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.GRAY)
-                arcade.draw_text(f"Player {winner_display} Wins!", message_x - 130, message_y, arcade.color.BLACK, 35)
-                arcade.draw_text(f"Press 'R' to Try Again", message_x - 120, message_y - 50, arcade.color.BLACK, 20)
+                arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.WHITE)
+                arcade.draw_rect_outline(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.CATALINA_BLUE, 5)
+                arcade.draw_text(f"Player {winner_display} Wins!", message_x - 130, message_y, arcade.color.BLACK, 35, font_name="Qilka")
+                arcade.draw_text(f"Press 'R' to Try Again", message_x - 120, message_y - 50, arcade.color.BLACK, 20, font_name="Qilka")
 
                 # arcade.draw_circle_filled(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, 5, arcade.color.RED)
 
         #Draw a message box for when there is a tie ( checks if winner = None and if the board is full.)
         if self.winner == None and self.board_full:
-            arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.GRAY)
-            arcade.draw_text(f"It's a Tie! :0", message_x - 130, message_y, arcade.color.BLACK, 35)
-            arcade.draw_text(f"Press 'R' to restart", message_x - 120, message_y - 50, arcade.color.BLACK, 20)
+            arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.WHITE)
+            arcade.draw_rect_outline(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.CATALINA_BLUE, 5)
+            arcade.draw_text(f"It's a Tie! :0", message_x - 130, message_y, arcade.color.BLACK, 35, font_name="Qilka")
+            arcade.draw_text(f"Press 'R' to Try Again", message_x - 120, message_y - 50, arcade.color.BLACK, 20, font_name="Qilka")
                 
                 
 
@@ -277,6 +283,9 @@ def main():
     """ Main function """
     # Create a window class. This is what actually shows up on screen
     window = arcade.Window(WINDOW_WIDTH, WINDOW_HEIGHT, "Tic-Tac-Toe")
+
+    #set the background color of the window
+    window.background_color = arcade.color.CATALINA_BLUE
 
     # Create and setup the GameView
     game = GameView()
