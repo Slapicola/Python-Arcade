@@ -216,6 +216,20 @@ class GameView(arcade.View):
         # Clear the screen
         self.clear()
 
+        #Checks player logic and assignes appropriate variable
+        if self.current_player == 1:
+                current_player_display = "O"
+        else: 
+                current_player_display = "X"
+
+        if self.winner == 1:
+                winner_display = "O"
+        else: 
+                winner_display = "X"
+
+        #Draw Turn Display
+        arcade.draw_text(f"Current Turn: {current_player_display}", 300, 550, arcade.color.WHITE, 30)
+
         # Draw title
         arcade.draw_text("Tic-Tac-Toe", 300, 500, arcade.color.WHITE, 40)
 
@@ -242,8 +256,8 @@ class GameView(arcade.View):
         #Draw a message box for when someone wins
         if self.game_over:
                 arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.GRAY)
-                arcade.draw_text(f"Player {self.winner} Won!", message_x - 130, message_y, arcade.color.BLACK, 35)
-                arcade.draw_text(f"Press 'R' to restart", message_x - 120, message_y - 50, arcade.color.BLACK, 20)
+                arcade.draw_text(f"Player {winner_display} Wins!", message_x - 130, message_y, arcade.color.BLACK, 35)
+                arcade.draw_text(f"Press 'R' to Try Again", message_x - 120, message_y - 50, arcade.color.BLACK, 20)
 
                 # arcade.draw_circle_filled(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, 5, arcade.color.RED)
 
