@@ -35,6 +35,10 @@ class GameView(arcade.View):
         self.game_over = False
         self.winner = None
 
+        #Score variables
+        self.x_score = 0
+        self.o_score = 0
+
         #Load in-game sounds
         self.place_piece_sound = arcade.load_sound("sounds/click4.ogg")
         self.win_sound = arcade.load_sound("sounds/win.mp3")
@@ -58,31 +62,10 @@ class GameView(arcade.View):
             for column in range(COLUMN_COUNT):
                 self.grid[row].append(0)
 
-    # testing for on_mouse_press() (Checks where the mouse is clicked)
-    # (prints the coordinates to the console.)
+    # Function for anything that happens when the mouse is clicked
     def on_mouse_press(self, x, y, button, modifiers):
         #play click sound when a piece is placed
         arcade.play_sound(self.place_piece_sound)
-
-        if (x >= 170 and x <= 316 and y >= 347 and y <= 489):
-            print("Clicked at: Top Left")
-        elif (x >= 326 and x <= 472 and y >= 346 and y <= 487):
-            print("Clicked at: Top Middle")
-        elif (x >= 476 and x <= 622 and y >= 346 and y <= 487):
-            print("Clicked at: Top Right")
-        elif (x >= 170 and x <= 316 and y >= 197 and y <= 339):
-            print("Clicked at: Middle Left")
-        elif (x >= 326 and x <= 472 and y >= 196 and y <= 337):
-            print("Clicked at: Middle Middle")
-        elif (x >= 476 and x <= 622 and y >= 196 and y <= 337):
-            print("Clicked at: Middle Right")
-        elif (x >= 170 and x <= 316 and y >= 39 and y <= 189):
-            print("Clicked at: Bottom Left")
-        elif (x >= 326 and x <= 472 and y >= 39 and y <= 189):
-            print("Clicked at: Bottom Middle")
-        elif (x >= 476 and x <= 622 and y >= 39 and y <= 189):
-            print("Clicked at: Bottom Right")
-
 
         #Change the x/y coordinates to grid coordinates
         # calculate for offset
@@ -90,15 +73,11 @@ class GameView(arcade.View):
         board_y = y - 25
         board_column = int(board_x // (WIDTH + MARGINS))
         board_row = int(board_y // (HEIGHT + MARGINS))
-            
-        print(f"Clicked at: x = {x}, y = {y}. Grid Coordinates: ({board_column}, {board_row})")
 
         # Make sure we are on the board
         if board_row < ROW_COUNT and board_column < COLUMN_COUNT:
-            print("Before Check")
-            #prevent further moves after Game Over
+            #prevent further moves after the game is over
             if not self.game_over:
-                print("Inside game over check")
                 # Update board variable in memory
                 if self.grid[board_row][board_column] == 0:
                     self.grid[board_row][board_column] = self.current_player
@@ -106,69 +85,84 @@ class GameView(arcade.View):
                     # win detection (Checks if all three squares in a row or column have the same value in memory and if the squares are not empty)
                     # for Right Column
                     if self.grid[0][2] == self.grid[1][2] and self.grid[1][2] == self.grid[2][2] and self.grid[0][2] != 0:
-                        print(self.grid)
-                        print(f"{self.current_player} wins!")
                         #Play a win sound effect
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        if self.winner == 1:
+                             self.o_score += 1
+                        else:
+                             self.x_score += 1
                     #For Middle Column
                     if self.grid[0][1] == self.grid[1][1] and self.grid[1][1] == self.grid[2][1] and self.grid[0][1] != 0:
-                                    print(self.grid)
-                                    print(f"{self.current_player} wins!")
-                                    #Play a win sound effect
-                                    arcade.play_sound(self.win_sound)
-                                    self.game_over = True
-                                    self.winner = self.current_player
+                        #Play a win sound effect
+                        arcade.play_sound(self.win_sound)
+                        self.game_over = True
+                        self.winner = self.current_player
+                        if self.winner == 1:
+                            self.o_score += 1
+                        else:
+                            self.x_score += 1
                     #For Left Column
                     if self.grid[0][0] == self.grid[1][0] and self.grid[1][0] == self.grid[2][0] and self.grid[0][0] != 0:
-                                    print(self.grid)
-                                    print(f"{self.current_player} wins!")
-                                    #Play a win sound effect
-                                    arcade.play_sound(self.win_sound)
-                                    self.game_over = True
-                                    self.winner = self.current_player
+                        #Play a win sound effect
+                        arcade.play_sound(self.win_sound)
+                        self.game_over = True
+                        self.winner = self.current_player
+                        if self.winner == 1:
+                           self.o_score += 1
+                        else:
+                            self.x_score += 1
                     #For Top Row
                     if self.grid[0][0] == self.grid[0][1] and self.grid[0][1] == self.grid[0][2] and self.grid[0][0] != 0:
-                                                    print(self.grid)
-                                                    print(f"{self.current_player} wins!")
-                                                    #Play a win sound effect
-                                                    arcade.play_sound(self.win_sound)
-                                                    self.game_over = True
-                                                    self.winner = self.current_player
+                        #Play a win sound effect
+                        arcade.play_sound(self.win_sound)
+                        self.game_over = True
+                        self.winner = self.current_player
+                        if self.winner == 1:
+                            self.o_score += 1
+                        else:
+                            self.x_score += 1
                     #For Middle Row
                     if self.grid[1][0] == self.grid[1][1] and self.grid[1][1] == self.grid[1][2] and self.grid[1][0] != 0:
-                                                    print(self.grid)
-                                                    print(f"{self.current_player} wins!")
-                                                    #Play a win sound effect
-                                                    arcade.play_sound(self.win_sound)
-                                                    self.game_over = True
-                                                    self.winner = self.current_player
+                        #Play a win sound effect
+                        arcade.play_sound(self.win_sound)
+                        self.game_over = True
+                        self.winner = self.current_player
+                        if self.winner == 1:
+                            self.o_score += 1
+                        else:
+                            self.x_score += 1
                     #For Bottom Row
                     if self.grid[2][0] == self.grid[2][1] and self.grid[2][1] == self.grid[2][2] and self.grid[2][0] != 0:
-                                                    print(self.grid)
-                                                    print(f"{self.current_player} wins!")
-                                                    #Play a win sound effect
-                                                    arcade.play_sound(self.win_sound)
-                                                    self.game_over = True
-                                                    self.winner = self.current_player
+                        #Play a win sound effect
+                        arcade.play_sound(self.win_sound)
+                        self.game_over = True
+                        self.winner = self.current_player
+                        if self.winner == 1:
+                            self.o_score += 1
+                        else:
+                            self.x_score += 1
                     #For Top Left to Bottom Right Diagonal
                     if self.grid[0][0] == self.grid[1][1] and self.grid[1][1] == self.grid[2][2] and self.grid[0][0] != 0:
-                                                                    print(self.grid)
-                                                                    print(f"{self.current_player} wins!")
-                                                                    #Play a win sound effect
-                                                                    arcade.play_sound(self.win_sound)
-                                                                    self.game_over = True
-                                                                    self.winner = self.current_player
+                        #Play a win sound effect
+                        arcade.play_sound(self.win_sound)
+                        self.game_over = True
+                        self.winner = self.current_player
+                        if self.winner == 1:
+                            self.o_score += 1
+                        else:
+                            self.x_score += 1
                     #For Bottom Left to Top Right Diagonal
                     if self.grid[2][0] == self.grid[1][1] and self.grid[1][1] == self.grid[0][2] and self.grid[2][0] != 0:
-                                                                    print(self.grid)
-                                                                    print(f"{self.current_player} wins!")
-                                                                    #Play a win sound effect
-                                                                    arcade.play_sound(self.win_sound)
-                                                                    self.game_over = True
-                                                                    self.winner = self.current_player
-
+                        #Play a win sound effect
+                        arcade.play_sound(self.win_sound)
+                        self.game_over = True
+                        self.winner = self.current_player
+                        if self.winner == 1:
+                            self.o_score += 1
+                        else:
+                            self.x_score += 1
 
                     # code that switches player's turns
                     if self.current_player == 1:
@@ -176,25 +170,17 @@ class GameView(arcade.View):
                     else:
                         self.current_player = 1
 
-            #Tie Detection ( Loops thorough all squares on the board checking if any have a zero in memory, if a square has a zero then the board is not full)
-            self.board_full = True  #assume board is full initially
-            print(self.board_full)          
+            #Tie Detection ( Loops thorough all squares on the board checking if any have a zero in memory,
+            # if a square has a zero then the board is not full)
+            self.board_full = True  #assume board is full initially        
             for row in range(ROW_COUNT):
                     for column in range(COLUMN_COUNT):
                         if self.grid[row][column] == 0:
                             self.board_full = False
-            print(self.board_full)
-
-        
-
-        print(self.grid)
-        print(f"Current Player: {self.current_player}")
 
     #Restart the game when 'R' is pressed (Clear the grid, set current player back to 'O', set game over to false, have no winner, and the board is not full)
     def on_key_press(self, symbol, modifiers):
             if symbol == arcade.key.R:
-                    print("'R' Key is pressed")
-                    print(self.grid)
                     # Redraw the fresh grid in memory
                     self.grid = []
                     for row in range(ROW_COUNT):
@@ -207,7 +193,7 @@ class GameView(arcade.View):
                     self.board_full = False
 
         
-
+    #Function that draws the title, current player display, grid board, pieces, and message boxes to the screen
     def on_draw(self):
 
         #Variables for Game Over message box
@@ -231,17 +217,21 @@ class GameView(arcade.View):
                 winner_display = "X"
 
         # Draw title
-        arcade.draw_text("Tic-Tac-Toe", 290, 550, arcade.color.WHITE, 40, font_name="Qilka")
+        arcade.draw_text("Tic-Tac-Toe", 260, 540, arcade.color.WHITE, 40, font_name="Qilka")
 
         #Draw Turn Display
-        arcade.draw_text(f"Current Turn: {current_player_display}", 305, 500, arcade.color.WHITE, 25, font_name="Qilka")
+        arcade.draw_text(f"Current Turn: {current_player_display}", 300, 505, arcade.color.WHITE, 20, font_name="Qilka")
+
+        #Draw Score tracking Displays
+        arcade.draw_text(f"X Wins:\n {self.x_score}", 25, 495, arcade.color.WHITE, 20, font_name="Qilka")
+        arcade.draw_text(f"O Wins:\n {self.o_score}", 675, 495, arcade.color.WHITE, 20, font_name="Qilka")
 
 
         # Draw the grid
         for row in range(ROW_COUNT):
             for column in range(COLUMN_COUNT):
 
-
+                #Initial x and y coords for the grid
                 x = (MARGINS + WIDTH) * column + MARGINS + WIDTH // 2
                 y = (MARGINS + HEIGHT) * row + MARGINS + HEIGHT // 2
 
@@ -261,24 +251,24 @@ class GameView(arcade.View):
         if self.game_over:
                 arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.WHITE)
                 arcade.draw_rect_outline(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.CATALINA_BLUE, 5)
-                arcade.draw_text(f"Player {winner_display} Wins!", message_x - 130, message_y, arcade.color.BLACK, 35, font_name="Qilka")
-                arcade.draw_text(f"Press 'R' to Try Again", message_x - 120, message_y - 50, arcade.color.BLACK, 20, font_name="Qilka")
-
-                # arcade.draw_circle_filled(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, 5, arcade.color.RED)
+                arcade.draw_text(f"Player {winner_display} Wins", message_x - 140, message_y, arcade.color.BLACK, 30, font_name="Qilka")
+                arcade.draw_text(f"Press 'R' to Try Again", message_x - 140, message_y - 50, arcade.color.BLACK, 20, font_name="Qilka")
 
         #Draw a message box for when there is a tie ( checks if winner = None and if the board is full.)
         if self.winner == None and self.board_full:
             arcade.draw_rect_filled(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.WHITE)
             arcade.draw_rect_outline(arcade.rect.XYWH(message_x, message_y, message_width, message_height), arcade.color.CATALINA_BLUE, 5)
             arcade.draw_text(f"It's a Tie! :0", message_x - 130, message_y, arcade.color.BLACK, 35, font_name="Qilka")
-            arcade.draw_text(f"Press 'R' to Try Again", message_x - 120, message_y - 50, arcade.color.BLACK, 20, font_name="Qilka")
+            arcade.draw_text(f"Press 'R' to Try Again", message_x - 140, message_y - 50, arcade.color.BLACK, 20, font_name="Qilka")
                 
                 
 
         
 
 
-
+# main function that creates the window,
+# sets the background color of the window,
+# sets up the game view shows it on the screen and starts the game loop
 def main():
     """ Main function """
     # Create a window class. This is what actually shows up on screen
