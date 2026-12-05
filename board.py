@@ -14,8 +14,8 @@ HEIGHT = 150
 MARGINS = 5
 
 # Math to figure out board dimensions
-BOARD_WIDTH = (WIDTH + MARGINS) * COLUMN_COUNT + MARGINS
-BOARD_HEIGHT = (HEIGHT + MARGINS) * ROW_COUNT + MARGINS
+BOARD_WIDTH = (WIDTH + MARGINS) * COLUMN_COUNT + MARGINS #470
+BOARD_HEIGHT = (HEIGHT + MARGINS) * ROW_COUNT + MARGINS #470
 
 # Set height and width for the window
 WINDOW_WIDTH = 800
@@ -281,22 +281,28 @@ class GameView(arcade.View):
 
         #Draw a line to show the winning line
         if self.winning_line == "right column":
-             arcade.draw_line(x + 165, y + 25, (x + 165), (y + 25) - 300, arcade.color.GOLD, 12)
+             arcade.draw_line(x + 165, y + 25, (x + 165), (y + 25) / 4, arcade.color.GOLD, 12)
 
         if self.winning_line == "middle column":
-                     arcade.draw_line((x + 165) - 150, y + 25, (x + 165) - 150, (y + 25) - 300, arcade.color.GOLD, 12)
+                     arcade.draw_line(400, y + 25, 400, (y + 25) / 4, arcade.color.GOLD, 12)
 
         if self.winning_line == "left column":
-                     arcade.draw_line((x + 165) - 300, y + 25, (x + 165) - 300, (y + 25) - 300, arcade.color.GOLD, 12)
+                     arcade.draw_line(245, y + 25, 245, (y + 25) / 4, arcade.color.GOLD, 12)
 
         if self.winning_line == "top row":
-                     arcade.draw_line((x + 165) - 300, y + 25, (x + 165) + 300, (y + 25), arcade.color.GOLD, 12)
+                     arcade.draw_line(240, 100, 550, 100, arcade.color.GOLD, 12)
 
         if self.winning_line == "middle row":
-                     arcade.draw_line(x + 165, y + 25, (x + 165), (y + 25) - 300, arcade.color.GOLD, 12)
+                     arcade.draw_line(240, 255, 550, 255, arcade.color.GOLD, 12)
 
         if self.winning_line == "bottom row":
-                     arcade.draw_line(x + 165, y + 25, (x + 165), (y + 25) - 300, arcade.color.GOLD, 12)
+                     arcade.draw_line(240, 410, 550, 410, arcade.color.GOLD, 12)
+
+        if self.winning_line == "diagonal 1":
+                     arcade.draw_line(x + 165, y + 25, 245, (y + 25) / 4, arcade.color.GOLD, 12)
+
+        if self.winning_line == "diagonal 2":
+                     arcade.draw_line(245, y + 25, x + 165, (y + 25) / 4,arcade.color.GOLD, 12)
 
         #Draw a message box for when someone wins (checks if the game over variable is True or False at this point)
         if self.game_over:
