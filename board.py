@@ -38,6 +38,7 @@ class GameView(arcade.View):
         #Score variables
         self.x_score = 0
         self.o_score = 0
+        self.tie_score = 0
 
         #Load in-game sounds
         self.place_piece_sound = arcade.load_sound("sounds/click4.ogg")
@@ -89,6 +90,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                              self.o_score += 1
                         else:
@@ -99,6 +101,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                             self.o_score += 1
                         else:
@@ -109,6 +112,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                            self.o_score += 1
                         else:
@@ -119,6 +123,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                             self.o_score += 1
                         else:
@@ -129,6 +134,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                             self.o_score += 1
                         else:
@@ -139,6 +145,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                             self.o_score += 1
                         else:
@@ -149,6 +156,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                             self.o_score += 1
                         else:
@@ -159,6 +167,7 @@ class GameView(arcade.View):
                         arcade.play_sound(self.win_sound)
                         self.game_over = True
                         self.winner = self.current_player
+                        #update score
                         if self.winner == 1:
                             self.o_score += 1
                         else:
@@ -178,6 +187,10 @@ class GameView(arcade.View):
                         if self.grid[row][column] == 0:
                             self.board_full = False
 
+            #Add to the tie score if there is no winner and the board is full
+            if self.winner == None and self.board_full:
+                 self.tie_score += 1
+                 
     #Restart the game when 'R' is pressed (Clear the grid, set current player back to 'O', set game over to false, have no winner, and the board is not full)
     def on_key_press(self, symbol, modifiers):
             if symbol == arcade.key.R:
@@ -223,8 +236,9 @@ class GameView(arcade.View):
         arcade.draw_text(f"Current Turn: {current_player_display}", 300, 505, arcade.color.WHITE, 20, font_name="Qilka")
 
         #Draw Score tracking Displays
-        arcade.draw_text(f"X Wins:\n {self.x_score}", 25, 495, arcade.color.WHITE, 20, font_name="Qilka")
-        arcade.draw_text(f"O Wins:\n {self.o_score}", 675, 495, arcade.color.WHITE, 20, font_name="Qilka")
+        arcade.draw_text(f"X Wins:\n {self.x_score}", 25, 505, arcade.color.WHITE, 20, font_name="Qilka")
+        arcade.draw_text(f"O Wins:\n {self.o_score}", 25, 475, arcade.color.WHITE, 20, font_name="Qilka")
+        arcade.draw_text(f"Ties:\n {self.tie_score}", 25, 445, arcade.color.WHITE, 20, font_name="Qilka")
 
 
         # Draw the grid
